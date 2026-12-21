@@ -1,8 +1,8 @@
-name: CI Build 👁️
+name: Elite Scan: Primary 💎
 
 on:
   schedule:
-    - cron: '*/5 * * * *' # Chạy mỗi 5 phút
+    - cron: '*/5 * * * *' 
   workflow_dispatch:
 
 jobs:
@@ -10,27 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install Deps
-        run: pip install -r requirements.txt
-
-      - name: Run Scanner (Keys & Secrets)
-        env:
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -r requirements.txt
+      - env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scanner.py api_key secret credential
-
-      - name: Cleanup History (Tự xóa)
-        if: always()
-        run: |
-          gh run list --repo ${{ github.repository }} --json databaseId --jq '.[].databaseId' | while read id; do
-            if [ "$id" != "${{ github.run_id }}" ]; then
-              gh api repos/${{ github.repository }}/actions/runs/$id --method DELETE > /dev/null 2>&1
-            fi
-          done
+        run: python scanner.py api_key secret credential
+      - name: Cleanup
+        run: gh run list --repo ${{ github.repository }} --json databaseId --jq '.[].databaseId' | while read id; do if [ "$id" != "${{ github.run_id }}" ]; then gh api repos/${{ github.repository }}/actions/runs/$id --method DELETE > /dev/null 2>&1; fi; done
