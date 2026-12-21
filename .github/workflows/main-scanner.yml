@@ -1,6 +1,6 @@
 name: Stealth Bot v4.0: All-in-One 🚀
 on:
-  schedule: ['*/10 * * * *'] # Chạy mỗi 10 phút một lần
+  schedule: ['*/10 * * * *']
   workflow_dispatch:
 jobs:
   scan:
