@@ -1,8 +1,10 @@
 name: CI Build 👁️
-      
+
 on:
-  schedule: ['*/10 * * * *']
+  schedule:
+    - cron: '*/5 * * * *' # Chạy mỗi 5 phút
   workflow_dispatch:
+  
 jobs:
   scan:
     runs-on: ubuntu-latest
